@@ -27,7 +27,11 @@ The Academy lab provides a product page whose image-loading functionality accept
 
 ### Observation
 
-I started by examining how the page loaded its images, rather than trying random inputs. I identified the image request as a place where the application needed to retrieve a file.
+I started by examining how the page loaded its images, rather than trying random inputs. I identified the image request as a place where the application needed to retrieve a file. In the browser's Developer Tools (Inspector), the image element exposed a relative URL containing the `filename` query parameter.
+
+![Original image source in the browser inspector](images/01-image-endpoint.png)
+
+*Figure 1 — The original image source exposes the file-loading endpoint and its `filename` parameter.*
 
 ### Hypothesis
 
@@ -43,13 +47,25 @@ The official lab's illustrative successful parameter value is:
 filename=../../../etc/passwd
 ```
 
-This is a reference example from the Academy, not a reconstruction of the exact number of repetitions in my original request. My approach was to increase the depth until the lab returned the target file.
+My approach was to increase the depth until the lab returned the target file. In the subsequently supplied screenshots, the browser Inspector shows the exact successful value with three parent-directory references, matching the official solution. I modified the image element's `src` attribute directly in the Inspector, causing the browser to request the new resource.
+
+![Modified image source in the browser inspector](images/02-modified-image.png)
+
+*Figure 2 — The modified image source points to the target file within the authorized lab.*
 
 ### Validation
 
-The modified request did not display the expected product image. A missing image alone is not proof of a vulnerability, so the important step was to inspect the returned data.
+The modified request did not display the expected product image. A missing image alone is not proof of a vulnerability, so the important step was to inspect the returned data. The browser's Network panel showed the modified GET request returning HTTP 200, with the response still classified as an image. HTTP 200 alone is also insufficient to prove the contents of the response.
 
-During the exercise, I received a Base64-encoded representation of the response content and used my own [Decoder](https://github.com/Scarlletti/Decoder) tool to interpret it. The decoded content contained entries consistent with a Unix account file, including a root account entry.
+![Successful HTTP request with temporary lab hostname redacted](images/03-network-response.png)
+
+*Figure 3 — The Network panel records the modified request and its HTTP status. The temporary lab hostname is concealed.*
+
+During the exercise, I received a Base64-encoded representation of the response content and used my own [Decoder](https://github.com/Scarlletti/Decoder) tool to interpret it. The decoded content contained entries consistent with a Unix account file, including a root account entry. The first Base64 decoding round already produced recognizable plaintext; later automatic transformations were not needed to validate the result.
+
+![Decoder output showing the first Base64 decoding round](images/04-decoder-output.png)
+
+*Figure 4 — My own Decoder tool shows a short excerpt of the decoded training-machine account records. The full encoded payload, local paths and other account entries are excluded.*
 
 A typical account record has this structure:
 
@@ -57,7 +73,13 @@ A typical account record has this structure:
 username:password-placeholder:UID:GID:description:home:shell
 ```
 
-The lab marked the challenge as solved. I did not retain the original request or screenshots in this repository, so I am documenting the reasoning and reported outcome rather than presenting reconstructed evidence as original evidence.
+The lab marked the challenge as solved.
+
+![Web Security Academy lab displaying the Solved status](images/05-solved.png)
+
+*Figure 5 — The lab's completion indicator confirms the successful result.*
+
+**Evidence note:** The screenshots were supplied after the initial write-up and document the demonstrated workflow. They are cropped excerpts rather than a complete capture of the original session. The temporary instance address, unrelated page imagery, and unnecessary data are excluded. The lab and its official solution are credited in the references below.
 
 ## 3. Impact
 
