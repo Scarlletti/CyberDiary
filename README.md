@@ -20,10 +20,12 @@ Bem-vindo(a) ao meu diário de cibersegurança! Aqui registro laboratórios prá
 | Platform | Topic | Write-up | Status |
 | --- | --- | --- | --- |
 | PortSwigger | Path Traversal | [File path traversal, simple case](PortSwigger/Path-Traversal/01-simple-case.md) | 🌸 Solved |
+| Solyd | Linux Fundamentals | [Primeiro Lab — Dominando o Linux](Solyd/Pentest-3.0/01-linux-fundamentals.md) | 🌸 Solved (3/3) |
 
 ### ♡ Explore the diary
 
 - [PortSwigger](PortSwigger/) — web application security
+- [Solyd](Solyd/) — offensive security courses and practical labs
 - [TryHackMe](TryHackMe/) — guided labs and learning paths
 - [Hack The Box](HackTheBox/) — authorized challenges
 - [CTFs](CTFs/) — competition challenges
