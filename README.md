@@ -21,6 +21,7 @@ Bem-vindo(a) ao meu diário de cibersegurança! Aqui registro laboratórios prá
 | --- | --- | --- | --- |
 | PortSwigger | Path Traversal | [File path traversal, simple case](PortSwigger/Path-Traversal/01-simple-case.md) | 🌸 Solved |
 | Solyd | Linux Fundamentals | [Primeiro Lab — Dominando o Linux](Solyd/Pentest-3.0/01-linux-fundamentals.md) | 🌸 Solved (3/3) |
+| Solyd | Web Reconnaissance | [Pingo Verde — Descobrindo o que o site esconde](Solyd/Pentest-3.0/02-pingo-verde.md) | 🌸 Solved (2/2) |
 
 ### ♡ Explore the diary
 
